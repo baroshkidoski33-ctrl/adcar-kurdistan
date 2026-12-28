@@ -3,472 +3,581 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ADcar — بازاڕێ گشتی یێ کڕین و فرۆتنێ</title>
+  <title>KRD Shoping — بازاڕێ گشتی یێ کرین و فرۆتنێ</title>
   <style>
     :root {
-      --bg: #0b0f17;
-      --card: #131a26;
-      --card-2: #1a2333;
-      --border: #263247;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --green: #10b981;
-      --green-dark: #059669;
-      --amber: #f59e0b;
-      --red: #ef4444;
+      --bg: #0f172a;
+      --panel: #111827;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --danger: #ef4444;
+      --warn: #f59e0b;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+
+    * { box-sizing: border-box; }
     body {
       margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 50px;
+      line-height: 1.6;
     }
+
     header {
-      background: #0f1622;
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
       position: sticky;
       top: 0;
       z-index: 20;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
     }
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      max-width: 900px;
+
+    .container {
+      max-width: 1100px;
       margin: 0 auto;
+      padding: 16px;
     }
-    .brand {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--green);
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .brand span {
-      display: block;
-      font-size: 11px;
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--accent);
+      letter-spacing: 0.3px;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
       color: var(--muted);
-      font-weight: 400;
     }
-    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    button, select, input, textarea {
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 0.95rem;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      padding: 10px 12px;
-      font-size: 14px;
     }
-    button { cursor: pointer; font-weight: 600; border: none; }
-    .btn-green { background: var(--green); color: #04130d; }
-    .btn-green:hover { background: var(--green-dark); color: #fff; }
-    .btn-dark { background: var(--card-2); border: 1px solid var(--border); color: var(--text); }
-    .btn-red { background: var(--red); color: #fff; }
 
-    .container { max-width: 900px; margin: 16px auto; padding: 0 14px; }
-    .search-box {
-      display: grid;
-      grid-template-columns: 1fr 140px;
-      gap: 8px;
-      margin-bottom: 12px;
+    button {
+      cursor: pointer;
+      padding: 9px 14px;
+      color: var(--text);
+      background: var(--card);
+      transition: 0.15s ease;
     }
+
+    button:hover { filter: brightness(1.08); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #06281e;
+      font-weight: 700;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .btn-warn { background: var(--warn); border-color: var(--warn); color: #1f1300; font-weight: 700; }
+    .btn-ghost { background: transparent; }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      background: var(--panel);
+      color: var(--text);
+    }
+
     .cats {
       display: flex;
       gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 14px;
+      flex-wrap: wrap;
+      margin: 16px 0;
     }
-    .cat-btn {
-      white-space: nowrap;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
+
     .cat-btn.active {
-      background: var(--green);
-      color: #04130d;
-      border-color: var(--green);
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #06281e;
+      font-weight: 700;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 14px;
+      margin-top: 12px;
     }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
+      border-radius: 14px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
+      gap: 8px;
     }
-    .card-img {
-      position: relative;
-      height: 190px;
-      background: #090d14;
-      overflow: hidden;
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 8px;
     }
-    .card-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
+
+    .price {
       font-weight: 800;
-      z-index: 2;
+      color: var(--accent);
+      font-size: 1.05rem;
+      white-space: nowrap;
     }
-    .badge-vip { background: var(--amber); color: #1b1100; }
-    .badge-featured { background: var(--green); color: #03150e; }
-    .badge-basic { background: rgba(17,24,39,0.9); color: var(--text); border: 1px solid var(--border); }
 
-    .card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
-    .title-row { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
-    .card-title { font-size: 17px; font-weight: 700; margin: 0; }
-    .price { font-size: 17px; font-weight: 800; color: var(--green); white-space: nowrap; }
-    .meta { font-size: 12px; color: var(--muted); }
-    .specs {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 12px;
-      color: #d1d5db;
+    .meta {
+      font-size: 0.85rem;
+      color: var(--muted);
     }
-    .card-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; }
-    .card-actions a, .card-actions button {
-      flex: 1;
+
+    .empty {
       text-align: center;
-      text-decoration: none;
-      padding: 9px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
+      padding: 40px 20px;
+      background: var(--panel);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      color: var(--muted);
     }
 
-    .modal {
-      display: none;
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.78);
-      z-index: 50;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
       padding: 16px;
-      overflow-y: auto;
+      z-index: 50;
     }
-    .modal.open { display: block; }
-    .modal-box {
-      max-width: 520px;
-      margin: 20px auto;
-      background: var(--card);
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 18px;
     }
-    .modal-header {
+
+    .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-    .form-grid { display: grid; gap: 10px; }
-    .pay-notice {
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid var(--green);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 13px;
-      line-height: 1.6;
-      margin-top: 12px;
-    }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; margin-bottom: 5px; font-size: 0.9rem; color: var(--muted); }
+
     .admin-item {
-      background: var(--card-2);
       border: 1px solid var(--border);
+      background: var(--card);
       border-radius: 12px;
       padding: 12px;
       margin-bottom: 10px;
     }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .badge-pending { background: rgba(245, 158, 11, 0.2); color: var(--warn); }
+    .badge-approved { background: rgba(16, 185, 129, 0.2); color: var(--accent); }
+
+    footer {
+      margin-top: 36px;
+      padding: 18px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 700px) {
+      .filters { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-
-<header>
-  <div class="top-bar">
-    <div class="brand">
-      ADcar
-      <span>بازاڕێ گشتی یێ کڕین و فرۆتنێ</span>
-    </div>
-    <div class="actions">
-      <button class="btn-green" onclick="openModal('submitModal')">+ دانانا ڕیکلامێ</button>
-      <button class="btn-dark" onclick="openAdmin()">Admin 🔒</button>
-    </div>
-  </div>
-</header>
-
-<div class="container">
-  <div class="search-box">
-    <input id="searchInput" type="text" placeholder="لێگەڕین ب ناڤ، مۆدێل، شاسی، کەلوپەل..." oninput="renderListings()" />
-    <select id="cityFilter" onchange="renderListings()">
-      <option value="all">هەمی باژێڕ</option>
-      <option value="دهۆک">دهۆک</option>
-      <option value="هەولێر">هەولێر</option>
-      <option value="سلێمانی">سلێمانی</option>
-      <option value="زاخۆ">زاخۆ</option>
-    </select>
-  </div>
-
-  <div class="cats" id="catTabs">
-    <button class="cat-btn active" data-cat="all" onclick="setCat('all', this)">هەمی</button>
-    <button class="cat-btn" data-cat="car" onclick="setCat('car', this)">ترۆمبێل</button>
-    <button class="cat-btn" data-cat="phone" onclick="setCat('phone', this)">مۆبایل و ئەلیکترۆنیات</button>
-    <button class="cat-btn" data-cat="home" onclick="setCat('home', this)">خانووبەرە و کەلوپەل</button>
-    <button class="cat-btn" data-cat="agri" onclick="setCat('agri', this)">ئاژەل و چاندن</button>
-    <button class="cat-btn" data-cat="other" onclick="setCat('other', this)">تشتێن دی</button>
-  </div>
-
-  <div class="grid" id="listingsGrid"></div>
-</div>
-
-<div class="modal" id="submitModal">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h3 style="margin:0;">دانانا ڕیکلاما نوو (پێش-پارەدان)</h3>
-      <button class="btn-dark" onclick="closeModal('submitModal')">✕</button>
-    </div>
-    <form id="adForm" class="form-grid">
-      <select id="fCategory" required>
-        <option value="car">ترۆمبێل</option>
-        <option value="phone">مۆبایل و ئەلیکترۆنیات</option>
-        <option value="home">خانووبەرە و کەلوپەل</option>
-        <option value="agri">ئاژەل و چاندن</option>
-        <option value="other">تشتێن دی</option>
-      </select>
-
-      <select id="fPlan" required>
-        <option value="basic">پلانا ئاسایی — $3 (15 ڕۆژ)</option>
-        <option value="featured">پلانا دیارکری (Featured) — $6 (30 ڕۆژ)</option>
-        <option value="vip">پلانا VIP (ل سەرێ لیستێ) — $10 (30 ڕۆژ)</option>
-      </select>
-
-      <input id="fTitle" required placeholder="سەردێڕ (بۆ نموونە: مرزیا 2010 یان iPhone 15 Pro)" />
-      <input id="fPrice" type="number" required placeholder="بها ب دۆلار ($)" />
-      <select id="fCity" required>
-        <option value="دهۆک">دهۆک</option>
-        <option value="هەولێر">هەولێر</option>
-        <option value="سلێمانی">سلێمانی</option>
-        <option value="زاخۆ">زاخۆ</option>
-      </select>
-      <input id="fSpecs" placeholder="هویرکاریێن کورت (بۆ نموونە: شاسی، مەکینە، یان بارێ نوو/بکارهاتی)" />
-      <input id="fImage" placeholder="لینکێ وێنەی (ئارەزوومەندانە)" />
-      <input id="fPhone" required placeholder="ژمارەیا مۆبایل و واتسئاپێ (0750...)" />
-
-      <button type="submit" class="btn-green">ناردن و وەرگرتنا کۆدێ پارەدانێ</button>
-    </form>
-
-    <div id="paymentResult" class="pay-notice" style="display:none;"></div>
-  </div>
-</div>
-
-<div class="modal" id="adminModal">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h3 style="margin:0;">پانێلا Admin — پشتڕاستکرنا پارەدانێ</h3>
-      <button class="btn-dark" onclick="closeModal('adminModal')">✕</button>
-    </div>
-    <p style="font-size:12px;color:var(--muted);margin-top:0;">
-      ڕیکلامێن ل هیڤیا پارەدانێ (Pending) ل ڤێرێ دیار دبن؛ پشتی وەرگرتنا پارەی ل واتسئاپێ، ب دوگمەیا «پارە هات + بڵاوکە» چالاک بکە.
-    </p>
-    <div id="adminList"></div>
-  </div>
-</div>
-
-<script>
-  const ADMIN_WHATSAPP = "9647516906758";
-  const CAT_NAMES = {
-    car: "ترۆمبێل",
-    phone: "مۆبایل و ئەلیکترۆنیات",
-    home: "خانووبەرە و کەلوپەل",
-    agri: "ئاژەل و چاندن",
-    other: "تشتێن دی"
-  };
-
-  const fallbackImg = "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='360'%3E%3Crect width='100%25' height='100%25' fill='%23131a26'/%3E%3Ctext x='50%25' y='50%25' fill='%239ca3af' font-size='20' text-anchor='middle' dy='.3em'%3Eبێ وێنە%3C/text%3E%3C/svg%3E";
-
-  const defaultAds = [];
-  let ads = JSON.parse(localStorage.getItem("adcar_demo_ads") || "[]");
-  if (!Array.isArray(ads) || ads.length === 0) {
-    ads = defaultAds;
-  }
-  let currentCat = "all";
-
-  function saveAds() {
-    localStorage.setItem("adcar_demo_ads", JSON.stringify(ads));
-  }
-
-  function setCat(cat, btn) {
-    currentCat = cat;
-    document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    renderListings();
-  }
-
-  function renderListings() {
-    const q = document.getElementById("searchInput").value.trim().toLowerCase();
-    const city = document.getElementById("cityFilter").value;
-    const grid = document.getElementById("listingsGrid");
-
-    const planRank = { vip: 3, featured: 2, basic: 1 };
-
-    const visible = ads
-      .filter(a => a && a.status === "published" && a.payment_status === "paid")
-      .filter(a => currentCat === "all" || a.category === currentCat)
-      .filter(a => city === "all" || a.city === city)
-      .filter(a =>
-        (a.title || "").toLowerCase().includes(q) ||
-        ((a.specs || "").toLowerCase().includes(q))
-      )
-      .sort((a, b) => (planRank[b.plan] || 0) - (planRank[a.plan] || 0));
-
-    if (!visible.length) {
-      grid.innerHTML = `<p style="color:var(--muted);">نۆکە چ ڕیکلامێن بڵاوکری نینن. ب رێکا «+ دانانا ڕیکلامێ» ڕیکلامەکێ بنێرە و د Admin دا چالاک بکە.</p>`;
-      return;
-    }
-
-    grid.innerHTML = visible.map(ad => {
-      const badgeClass = ad.plan === "vip" ? "badge-vip" : ad.plan === "featured" ? "badge-featured" : "badge-basic";
-      const badgeText = ad.plan === "vip" ? "VIP" : ad.plan === "featured" ? "دیارکری" : CAT_NAMES[ad.category];
-      const waPhone = (ad.phone || "").replace(/^0/, "964");
-      const imgUrl = ad.image || fallbackImg;
-
-      return `
-        <div class="card">
-          <div class="card-img">
-            <img src="${imgUrl}" alt="${ad.title}" onerror="this.src='${fallbackImg}'" />
-            <span class="badge ${badgeClass}">${badgeText}</span>
-          </div>
-          <div class="card-body">
-            <div class="title-row">
-              <h3 class="card-title">${ad.title}</h3>
-              <div class="price">$${Number(ad.price || 0).toLocaleString()}</div>
-            </div>
-            <div class="meta">${CAT_NAMES[ad.category] || "گشتی"} • ${ad.city} • کۆد: ${ad.id}</div>
-            ${ad.specs ? `<div class="specs">${ad.specs}</div>` : ""}
-            <div class="card-actions">
-              <a class="btn-green" target="_blank" href="https://wa.me/${waPhone}?text=${encodeURIComponent('سلاڤ، دەربارەی ڕیکلاما: ' + ad.title)}">واتسئاپ</a>
-              <a class="btn-dark" href="tel:${ad.phone}">پەیوەندی</a>
-            </div>
-          </div>
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <div class="brand">
+          <h1>KRD Shoping</h1>
+          <p>بازاڕێ گشتی یێ کرین و فرۆتنێ</p>
         </div>
-      `;
-    }).join("");
-  }
-
-  document.getElementById("adForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const code = "ADC-" + Math.floor(1000 + Math.random() * 9000);
-    const plan = document.getElementById("fPlan").value;
-    const planPrices = { basic: "$3", featured: "$6", vip: "$10" };
-
-    const newAd = {
-      id: code,
-      category: document.getElementById("fCategory").value,
-      plan,
-      title: document.getElementById("fTitle").value.trim(),
-      price: Number(document.getElementById("fPrice").value),
-      city: document.getElementById("fCity").value,
-      specs: document.getElementById("fSpecs").value.trim(),
-      image: document.getElementById("fImage").value.trim(),
-      phone: document.getElementById("fPhone").value.trim(),
-      status: "pending_review",
-      payment_status: "pending"
-    };
-
-    ads.unshift(newAd);
-    saveAds();
-
-    const payText = encodeURIComponent(`سلاڤ ڕێڤەبەر، من ڕیکلامەک ل ADcar دانا.\nکۆد: ${code}\nپلان: ${plan.toUpperCase()} (${planPrices[plan]})\nسەردێڕ: ${newAd.title}`);
-    const box = document.getElementById("paymentResult");
-    box.style.display = "block";
-    box.innerHTML = `
-      <b>ڕیکلاما تە تۆمار بوو و ل هیڤیا پارەدانێ یە!</b><br/>
-      کۆدێ ڕیکلامێ: <b>${code}</b><br/>
-      بهایێ پلانێ: <b>${planPrices[plan]}</b><br/>
-      پشتی ناردنا پارەی، کۆدی ل واتسئاپێ بۆ ڕێڤەبەری فرێکە دا ڕاستەوخۆ چالاک ببیت:<br/><br/>
-      <a class="btn-green" style="display:inline-block;padding:8px 14px;border-radius:8px;text-decoration:none;" target="_blank" href="https://wa.me/${ADMIN_WHATSAPP}?text=${payText}">
-        ناردنا کۆدی ل واتسئاپێ بۆ ڕێڤەبەری
-      </a>
-    `;
-    e.target.reset();
-  });
-
-  function openAdmin() {
-    const pass = prompt("پاسوۆردێ تاقیکاری یێ Admin بنڤیسە (1234):");
-    if (pass !== "1234") {
-      alert("پاسوۆرد خەلەتە!");
-      return;
-    }
-    renderAdminList();
-    openModal("adminModal");
-  }
-
-  function renderAdminList() {
-    const list = document.getElementById("adminList");
-    const pending = ads.filter(a => a.payment_status === "pending");
-
-    if (!pending.length) {
-      list.innerHTML = `<p style="color:var(--muted);">نۆکە چ ڕیکلامێن ل هیڤیا پارەدانێ نینن.</p>`;
-      return;
-    }
-
-    list.innerHTML = pending.map(ad => `
-      <div class="admin-item">
-        <div><b>${ad.title}</b> — $${ad.price} (${CAT_NAMES[ad.category]})</div>
-        <div style="font-size:12px;color:var(--muted);margin:4px 0;">
-          کۆد: <b>${ad.id}</b> | پلان: <b>${ad.plan.toUpperCase()}</b> | مۆبایل: ${ad.phone}
-        </div>
-        <div style="display:flex;gap:8px;margin-top:8px;">
-          <button class="btn-green" onclick="approveAd('${ad.id}')">پارە هات + بڵاوکە</button>
-          <button class="btn-red" onclick="rejectAd('${ad.id}')">ڕەتکرن</button>
+        <div class="actions">
+          <button class="btn-primary" id="openAddBtn">+ دانانا ڕیکلامی</button>
+          <button id="openAdminBtn">🔒 Admin</button>
         </div>
       </div>
-    `).join("");
-  }
 
-  function approveAd(id) {
-    const target = ads.find(a => a.id === id);
-    if (target) {
-      target.payment_status = "paid";
-      target.status = "published";
-      saveAds();
-      renderAdminList();
-      renderListings();
+      <div class="filters">
+        <input id="searchInput" type="search" placeholder="لێگەڕین ب ناڤ، مۆدێل، شاسی، کەلوپەل..." />
+        <select id="cityFilter">
+          <option value="">هەمی باژێڕان</option>
+          <option value="دهۆک">دهۆک</option>
+          <option value="هەولێر">هەولێر</option>
+          <option value="سلێمانی">سلێمانی</option>
+          <option value="زاخۆ">زاخۆ</option>
+          <option value="کەرکووک">کەرکووک</option>
+        </select>
+        <select id="sortSelect">
+          <option value="newest">نووترین</option>
+          <option value="price-asc">نرخ: کەم بۆ زۆر</option>
+          <option value="price-desc">نرخ: زۆر بۆ کەم</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="cats" id="categoryBar"></div>
+    <div class="grid" id="adsGrid"></div>
+  </main>
+
+  <footer>
+    KRD Shoping — پاشەکەوتکرنا ناڤخۆیی (localStorage) بێی ڕیکلامێن پێشوەختە
+  </footer>
+
+  <!-- Modal: Add Ad -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 style="margin:0;">+ دانانا ڕیکلامی</h3>
+        <button class="btn-ghost" data-close="addModal">✕</button>
+      </div>
+      <form id="addAdForm">
+        <div class="field">
+          <label>ناڤێ ڕیکلامی</label>
+          <input name="title" required placeholder="نموونە: Toyota Corolla 2022" />
+        </div>
+        <div class="field">
+          <label>پشک</label>
+          <select name="category" required>
+            <option value="ترۆمبێل">ترۆمبێل</option>
+            <option value="خانووبەرە و کەلوپەل">خانووبەرە و کەلوپەل</option>
+            <option value="ئاژەل و چاندن">ئاژەل و چاندن</option>
+            <option value="تشتێن دی">تشتێن دی</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>باژێڕ</label>
+          <select name="city" required>
+            <option value="دهۆک">دهۆک</option>
+            <option value="هەولێر">هەولێر</option>
+            <option value="سلێمانی">سلێمانی</option>
+            <option value="زاخۆ">زاخۆ</option>
+            <option value="کەرکووک">کەرکووک</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>نرخ ($)</label>
+          <input name="price" type="number" min="0" step="any" required placeholder="12500" />
+        </div>
+        <div class="field">
+          <label>ژمارەیا تەلەفۆنێ</label>
+          <input name="phone" required placeholder="0750xxxxxxx" />
+        </div>
+        <div class="field">
+          <label>هوورکاری</label>
+          <textarea name="description" rows="3" placeholder="رەوش، مۆدێل، جهێ دیتنێ..."></textarea>
+        </div>
+        <div class="actions" style="justify-content:flex-end;">
+          <button type="button" class="btn-ghost" data-close="addModal">پاشگەزبوون</button>
+          <button type="submit" class="btn-primary">هناردن بۆ پەسەندکرنێ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Admin -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 style="margin:0;">🔒 پانێلا Admin</h3>
+        <button class="btn-ghost" data-close="adminModal">✕</button>
+      </div>
+      <div id="adminAuthBox">
+        <div class="field">
+          <label>پاسۆردا Admin</label>
+          <input id="adminPassInput" type="password" placeholder="پاسۆردێ بنڤیسە" />
+        </div>
+        <div class="actions">
+          <button class="btn-primary" id="adminLoginBtn">چوونە ژوور</button>
+          <button class="btn-ghost" id="changePassBtn">گوهۆڕینا پاسۆردێ</button>
+        </div>
+        <p class="meta" style="margin-top:8px;">پاسۆردا دەستپێکێ: <code>admin123</code> (پشتی چوونە ژوورێ بگوهۆڕە).</p>
+      </div>
+      <div id="adminPanelBox" style="display:none;">
+        <div class="actions" style="margin-bottom:12px;">
+          <button class="btn-danger" id="clearAllBtn">ژێبرنا هەمی ڕیکلامان</button>
+        </div>
+        <div id="adminAdsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "krd_shoping_ads_v1";
+    const PASS_KEY = "krd_shoping_admin_pass_v1";
+    const CATEGORIES = ["هەمی", "ترۆمبێل", "خانووبەرە و کەلوپەل", "ئاژەل و چاندن", "تشتێن دی"];
+
+    let activeCategory = "هەمی";
+    let adminLoggedIn = false;
+
+    function getAdminPass() {
+      return localStorage.getItem(PASS_KEY) || "admin123";
     }
-  }
 
-  function rejectAd(id) {
-    ads = ads.filter(a => a.id !== id);
-    saveAds();
-    renderAdminList();
-  }
+    function loadAds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
 
-  function openModal(id) {
-    document.getElementById(id).classList.add("open");
-  }
-  function closeModal(id) {
-    document.getElementById(id).classList.remove("open");
-  }
+    function saveAds(ads) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(ads));
+    }
 
-  renderListings();
-</script>
+    function escapeHtml(str = "") {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById("categoryBar");
+      bar.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.className = "cat-btn" + (cat === activeCategory ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => {
+          activeCategory = cat;
+          renderCategories();
+          renderAds();
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderAds() {
+      const grid = document.getElementById("adsGrid");
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const city = document.getElementById("cityFilter").value;
+      const sort = document.getElementById("sortSelect").value;
+
+      let ads = loadAds().filter((ad) => ad.status === "approved");
+
+      if (activeCategory !== "هەمی") {
+        ads = ads.filter((ad) => ad.category === activeCategory);
+      }
+      if (city) {
+        ads = ads.filter((ad) => ad.city === city);
+      }
+      if (q) {
+        ads = ads.filter((ad) =>
+          [ad.title, ad.description, ad.city, ad.category].some((f) =>
+            String(f || "").toLowerCase().includes(q)
+          )
+        );
+      }
+
+      if (sort === "price-asc") ads.sort((a, b) => Number(a.price) - Number(b.price));
+      else if (sort === "price-desc") ads.sort((a, b) => Number(b.price) - Number(a.price));
+      else ads.sort((a, b) => Number(b.createdAt) - Number(a.createdAt));
+
+      if (!ads.length) {
+        grid.innerHTML = `
+          <div class="empty" style="grid-column: 1 / -1;">
+            نۆکە چ ڕیکلامێن بڵاوکری نینن. ب ڕێکا «+ دانانا ڕیکلامی» ڕیکلامەکێ بنێرە و د Admin دا چالاک بکە.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = ads
+        .map(
+          (ad) => `
+          <article class="card">
+            <div class="card-top">
+              <strong>${escapeHtml(ad.title)}</strong>
+              <span class="price">$${Number(ad.price || 0).toLocaleString()}</span>
+            </div>
+            <div class="meta">${escapeHtml(ad.category)} • ${escapeHtml(ad.city)}</div>
+            <p style="margin:0; font-size:0.92rem;">${escapeHtml(ad.description || "")}</p>
+            <div class="meta">📞 ${escapeHtml(ad.phone)}</div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function renderAdminList() {
+      const box = document.getElementById("adminAdsList");
+      const ads = loadAds().sort((a, b) => Number(b.createdAt) - Number(a.createdAt));
+
+      if (!ads.length) {
+        box.innerHTML = `<p class="meta">چ ڕیکلام نینن.</p>`;
+        return;
+      }
+
+      box.innerHTML = ads
+        .map(
+          (ad) => `
+          <div class="admin-item">
+            <div class="card-top">
+              <strong>${escapeHtml(ad.title)}</strong>
+              <span class="badge ${ad.status === "approved" ? "badge-approved" : "badge-pending"}">
+                ${ad.status === "approved" ? "چالاک" : "چاوەڕێی پەسەندکرنێ"}
+              </span>
+            </div>
+            <div class="meta">${escapeHtml(ad.category)} • ${escapeHtml(ad.city)} • $${Number(ad.price || 0).toLocaleString()} • 📞 ${escapeHtml(ad.phone)}</div>
+            <p style="margin:6px 0 10px; font-size:0.9rem;">${escapeHtml(ad.description || "")}</p>
+            <div class="actions">
+              ${ad.status !== "approved" ? `<button class="btn-primary" onclick="approveAd('${ad.id}')">پەسەند بکە</button>` : ""}
+              <button class="btn-danger" onclick="deleteAd('${ad.id}')">ژێ ببە</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    window.approveAd = function (id) {
+      const ads = loadAds().map((ad) => (ad.id === id ? { ...ad, status: "approved" } : ad));
+      saveAds(ads);
+      renderAdminList();
+      renderAds();
+    };
+
+    window.deleteAd = function (id) {
+      const ads = loadAds().filter((ad) => ad.id !== id);
+      saveAds(ads);
+      renderAdminList();
+      renderAds();
+    };
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.close));
+    });
+
+    document.getElementById("openAddBtn").addEventListener("click", () => openModal("addModal"));
+    document.getElementById("openAdminBtn").addEventListener("click", () => {
+      document.getElementById("adminAuthBox").style.display = adminLoggedIn ? "none" : "block";
+      document.getElementById("adminPanelBox").style.display = adminLoggedIn ? "block" : "none";
+      if (adminLoggedIn) renderAdminList();
+      openModal("adminModal");
+    });
+
+    document.getElementById("addAdForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const ads = loadAds();
+      ads.push({
+        id: "ad_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        title: String(fd.get("title") || "").trim(),
+        category: String(fd.get("category") || ""),
+        city: String(fd.get("city") || ""),
+        price: Number(fd.get("price") || 0),
+        phone: String(fd.get("phone") || "").trim(),
+        description: String(fd.get("description") || "").trim(),
+        status: "pending",
+        createdAt: Date.now(),
+      });
+      saveAds(ads);
+      e.target.reset();
+      closeModal("addModal");
+      alert("ڕیکلاما تە هاتە هناردن؛ ژ Admin چالاک بکە.");
+    });
+
+    document.getElementById("adminLoginBtn").addEventListener("click", () => {
+      const pass = document.getElementById("adminPassInput").value;
+      if (pass === getAdminPass()) {
+        adminLoggedIn = true;
+        document.getElementById("adminAuthBox").style.display = "none";
+        document.getElementById("adminPanelBox").style.display = "block";
+        document.getElementById("adminPassInput").value = "";
+        renderAdminList();
+      } else {
+        alert("پاسۆرد شاشە.");
+      }
+    });
+
+    document.getElementById("changePassBtn").addEventListener("click", () => {
+      const next = prompt("پاسۆردا نوو یا Admin بنڤیسە:");
+      if (next && next.trim().length >= 4) {
+        localStorage.setItem(PASS_KEY, next.trim());
+        alert("پاسۆرد هاتە گوهۆڕین.");
+      }
+    });
+
+    document.getElementById("clearAllBtn").addEventListener("click", () => {
+      if (confirm("پشتڕاستی دڤێت هەمی ڕیکلامان ژێ ببەی؟")) {
+        saveAds([]);
+        renderAdminList();
+        renderAds();
+      }
+    });
+
+    ["searchInput", "cityFilter", "sortSelect"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", renderAds);
+      document.getElementById(id).addEventListener("change", renderAds);
+    });
+
+    renderCategories();
+    renderAds();
+  </script>
 </body>
 </html>
