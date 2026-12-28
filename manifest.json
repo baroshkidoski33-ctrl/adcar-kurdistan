@@ -1,1 +1,20 @@
-
+{
+  "name": "KRD Shoping",
+  "short_name": "KRD Shoping",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#10b981",
+  "icons": [
+    {
+      "src": "/IMG_6298.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/IMG_6298.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
