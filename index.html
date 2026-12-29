@@ -6,410 +6,106 @@
   <title>KRD Shopping</title>
   <style>
     :root {
-      --bg: #f6f6f7;
-      --card: #ffffff;
-      --primary: #ff5a00;
-      --primary-soft: #fff1e8;
-      --text: #18181b;
-      --muted: #6b7280;
-      --border: #e5e7eb;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; }
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 84px;
-    }
-
-    /* Header */
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: var(--card);
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 14px 8px;
+      padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 12px;
+      align-items: center; justify-content: space-between;
     }
 
-    .brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 18px;
-    }
-
-    .brand-badge {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: var(--primary);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 15px;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 18px;
-      font-size: 14px;
-      font-weight: 700;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .tabs::-webkit-scrollbar { display: none; }
-
-    .tabs button {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 700;
-      padding: 6px 0;
-      cursor: pointer;
-      white-space: nowrap;
-      position: relative;
-    }
-
-    .tabs button.active {
-      color: var(--primary);
-    }
-
-    .tabs button.active::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 2.5px;
-      background: var(--primary);
-      border-radius: 999px;
-    }
-
-    /* Search */
-    .search-box {
-      margin: 10px 14px;
-      background: var(--card);
-      border: 2px solid var(--primary);
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      padding: 4px 12px 4px 4px;
-      gap: 8px;
-    }
-
+    .brand { font-size: 1.4rem; font-weight: 800; color: var(--accent); letter-spacing: 0.5px; }
     .search-box input {
-      flex: 1;
-      border: none;
-      outline: none;
-      background: transparent;
-      font-size: 13px;
-      color: var(--text);
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 14px; border-radius: 8px; width: 240px; outline: none;
     }
-
-    .search-btn {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 7px 16px;
-      font-weight: 700;
-      cursor: pointer;
+    .cart-btn {
+      background: var(--accent); color: #0f172a; border: none; font-weight: 700;
+      padding: 9px 16px; border-radius: 8px; cursor: pointer;
     }
+    .cart-btn:hover { background: var(--accent-hover); }
 
-    /* Mini 4-col products */
-    .mini-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      padding: 0 14px 12px;
+    .container { max-width: 1100px; margin: 28px auto; padding: 0 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; display: flex; flex-direction: column;
     }
-
-    .mini-card {
-      background: var(--card);
-      border-radius: 10px;
-      padding: 6px;
-      text-align: center;
-      border: 1px solid var(--border);
+    .thumb {
+      height: 150px; background: #0b1220; display: flex; align-items: center;
+      justify-content: center; font-size: 2.6rem;
     }
-
-    .mini-thumb {
-      position: relative;
-      height: 68px;
-      border-radius: 8px;
-      background: #f3f4f6;
-      display: grid;
-      place-items: center;
-      font-size: 26px;
-      margin-bottom: 6px;
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .title { font-weight: 700; font-size: 1.05rem; }
+    .desc { color: var(--muted); font-size: 0.88rem; flex: 1; }
+    .price-row { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
+    .price { font-weight: 800; color: var(--accent); }
+    .add-btn {
+      background: var(--accent); color: #0f172a; border: none; font-weight: 700;
+      padding: 7px 12px; border-radius: 7px; cursor: pointer;
     }
+    .add-btn:hover { background: var(--accent-hover); }
 
-    .price-pill {
-      position: absolute;
-      bottom: 4px;
-      left: 4px;
-      background: rgba(0,0,0,0.72);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 999px;
+    /* Cart Drawer */
+    .drawer-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 20;
     }
-
-    .mini-card p {
-      font-size: 11px;
-      line-height: 1.25;
-      color: var(--text);
+    .drawer {
+      position: fixed; top: 0; left: 0; width: 340px; max-width: 92vw; height: 100%;
+      background: var(--card); border-right: 1px solid var(--border);
+      padding: 20px; display: flex; flex-direction: column; gap: 14px; z-index: 30;
+      transform: translateX(-100%); transition: transform 0.25s ease;
     }
-
-    /* Filter chips */
-    .filters {
-      display: flex;
-      gap: 8px;
-      padding: 0 14px 10px;
-      overflow-x: auto;
-      scrollbar-width: none;
+    .drawer.open { transform: translateX(0); }
+    .drawer-backdrop.open { display: block; }
+    .cart-items { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .cart-item {
+      background: var(--bg); padding: 10px; border-radius: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
-
-    .chip {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
+    .qty-controls button {
+      background: var(--border); color: var(--text); border: none;
+      width: 24px; height: 24px; border-radius: 5px; cursor: pointer;
     }
-
-    .chip.active {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: var(--primary-soft);
+    .checkout-btn {
+      width: 100%; background: #22c55e; color: #052e16; border: none;
+      padding: 11px; border-radius: 8px; font-weight: 800; cursor: pointer;
     }
-
-    /* Main 2-col product grid */
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      padding: 0 14px;
-    }
-
-    .product-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .product-img {
-      height: 150px;
-      background: #f9fafb;
-      display: grid;
-      place-items: center;
-      font-size: 52px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .product-body {
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      flex: 1;
-    }
-
-    .product-title {
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.35;
-    }
-
-    .product-price {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .product-meta {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .add-cart {
-      margin-top: auto;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 7px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Bottom nav */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 64px;
-      background: var(--card);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      z-index: 40;
-    }
-
-    .nav-item {
-      background: none;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-    }
-
-    .nav-item.active { color: var(--primary); }
   </style>
 </head>
 <body>
-
-  <header class="header">
-    <div class="brand-row">
-      <div class="brand">
-        <span class="brand-badge">🛍️</span>
-        <span>KRD Shopping</span>
-      </div>
-      <span id="cartCount" style="font-size:12px;font-weight:700;color:var(--primary);">عەرەبانە: 0</span>
+  <header>
+    <div class="brand">KRD Shopping</div>
+    <div class="search-box">
+      <input id="searchInput" type="text" placeholder="لێگەریان بۆ بەرهەمی..." />
     </div>
-    <div class="tabs" id="tabs">
-      <button class="active" data-tab="all">بەرهەمەکان</button>
-      <button data-tab="suppliers">کۆمپانیاکان</button>
-      <button data-tab="foryou">بۆ تە</button>
-    </div>
+    <button class="cart-btn" id="openCartBtn">سەبەتە (<span id="cartCount">0</span>)</button>
   </header>
 
-  <div class="search-box">
-    <input id="searchInput" type="text" placeholder="لێگەڕیان لۆ بەرهەمان..." />
-    <button class="search-btn" onclick="renderProducts()">گەڕیان</button>
-  </div>
+  <main class="container">
+    <div class="grid" id="productsGrid"></div>
+  </main>
 
-  <div class="mini-grid">
-    <div class="mini-card">
-      <div class="mini-thumb">🎒<span class="price-pill">$1.49</span></div>
-      <p>جانتا و پێدڤی</p>
+  <div class="drawer-backdrop" id="backdrop"></div>
+  <aside class="drawer" id="cartDrawer">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3>سەبەتەیا کرینێ</h3>
+      <button id="closeCartBtn" style="background:none;border:none;color:var(--text);font-size:1.3rem;cursor:pointer;">✕</button>
     </div>
-    <div class="mini-card">
-      <div class="mini-thumb">🖊️<span class="price-pill">$1.00</span></div>
-      <p>قەلەمێن ڕەنگین</p>
-    </div>
-    <div class="mini-card">
-      <div class="mini-thumb">✏️<span class="price-pill">$4.85</span></div>
-      <p>قەلەمێن ڕەسامی</p>
-    </div>
-    <div class="mini-card">
-      <div class="mini-thumb">🥣<span class="price-pill">$0.98</span></div>
-      <p>کەلوپەلێن سێت</p>
-    </div>
-  </div>
-
-  <div class="filters" id="filters">
-    <button class="chip active" data-filter="all">هەمی</button>
-    <button class="chip" data-filter="low">بهایێ کێم</button>
-    <button class="chip" data-filter="local">کوگەها ناڤخۆیی</button>
-  </div>
-
-  <main class="products-grid" id="productsGrid"></main>
-
-  <nav class="bottom-nav">
-    <button class="nav-item active">🏠<span>سەرەکی</span></button>
-    <button class="nav-item">⊞<span>پۆلینکرن</span></button>
-    <button class="nav-item">💬<span>نامەکان</span></button>
-    <button class="nav-item">🛒<span>عەرەبانە</span></button>
-    <button class="nav-item">👤<span>هەژمارا من</span></button>
-  </nav>
-
-  <script>
-    const products = [
-      { id: 1, title: "قەلەمێن جیل یێن کۆم (Pack of Gel Pens)", price: "$0.04", meta: "MOQ: 100 · Verified", icon: "🖋️", tag: "low" },
-      { id: 2, title: "دەفتەرێن نڤیسینێ یێن ڕیترۆ", price: "$0.73", meta: "MOQ: 5 · کوگەها ناڤخۆیی", icon: "📓", tag: "local" },
-      { id: 3, title: "قوتییێن خوارنێ یێن پلاستیکی", price: "$0.35", meta: "MOQ: 50 · کوگەها ناڤخۆیی", icon: "🍱", tag: "local" },
-      { id: 4, title: "ئامرازێن ئاشپەزخانێ یێن ستێل", price: "$4.20", meta: "MOQ: 10 · بهایێ کێم", icon: "🍳", tag: "low" }
-    ];
-
-    let activeFilter = "all";
-    let cartCount = 0;
-
-    function renderProducts() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const grid = document.getElementById("productsGrid");
-      const filtered = products.filter(p => {
-        const matchFilter = activeFilter === "all" || p.tag === activeFilter;
-        const matchQuery = !q || p.title.toLowerCase().includes(q);
-        return matchFilter && matchQuery;
-      });
-
-      grid.innerHTML = filtered.map(p => `
-        <article class="product-card">
-          <div class="product-img">${p.icon}</div>
-          <div class="product-body">
-            <div class="product-title">${p.title}</div>
-            <div class="product-price">${p.price}</div>
-            <div class="product-meta">${p.meta}</div>
-            <button class="add-cart" onclick="addToCart()">زێدەکرن بۆ عەرەبانێ</button>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    function addToCart() {
-      cartCount++;
-      document.getElementById("cartCount").textContent = `عەرەبانە: ${cartCount}`;
-    }
-
-    document.querySelectorAll("#filters .chip").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#filters .chip").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeFilter = btn.dataset.filter;
-        renderProducts();
-      });
-    });
-
-    document.querySelectorAll("#tabs button").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#tabs button").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-      });
-    });
-
-    renderProducts();
-  </script>
-</body>
-</html>
+    <div class="cart-items" id="cartItems"></div>
+    <div style="border-top:1px solid var(--border); padding-top:12px;">
+      <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-weight:700;">
+        <span>
